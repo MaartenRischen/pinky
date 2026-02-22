@@ -1,0 +1,1619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pinky's Farm | Organically Grown Produce - Pai, Thailand</title>
+<meta name="description" content="100% organic farm in Pai, Northern Thailand. Fresh produce, artisan ice cream, raw honey, and farm tours.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Outfit:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --forest: #1a3a2a;
+  --forest-deep: #0f2318;
+  --sage: #4a6741;
+  --sage-light: #6b8f5e;
+  --cream: #fdf8f4;
+  --cream-warm: #f8efe6;
+  --cream-pink: #fdf2f0;
+  --honey: #c8963e;
+  --honey-light: #e8b85a;
+  --pink: #c4606a;
+  --pink-soft: #d4848c;
+  --pink-light: #e8a5ab;
+  --pink-pale: #f2c8cc;
+  --pink-blush: #f9e4e6;
+  --pink-deep: #a34450;
+  --brown: #5c3d2e;
+  --brown-light: #8b6f47;
+  --text-dark: #2a2118;
+  --text-body: #4a3f35;
+  --text-light: #7a6f63;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 300;
+  color: var(--text-body);
+  background: var(--cream);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ═══════ GLOBAL TYPOGRAPHY ═══════ */
+h1, h2, h3, h4 {
+  font-family: 'DM Serif Display', serif;
+  color: var(--text-dark);
+  font-weight: 400;
+}
+
+.section-label {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 500;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--pink);
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.section-label::before {
+  content: '';
+  width: 40px;
+  height: 1px;
+  background: var(--pink);
+}
+
+/* ═══════ NOISE TEXTURE ═══════ */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* ═══════ SCROLL ANIMATIONS ═══════ */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-50px);
+  transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal-left.visible { opacity: 1; transform: translateX(0); }
+
+.reveal-right {
+  opacity: 0;
+  transform: translateX(50px);
+  transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal-right.visible { opacity: 1; transform: translateX(0); }
+
+.stagger > * { transition-delay: calc(var(--i, 0) * 0.1s); }
+
+/* ═══════ NAVIGATION ═══════ */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  padding: 1.5rem 3rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: all 0.5s ease;
+}
+
+nav.scrolled {
+  background: rgba(26, 58, 42, 0.95);
+  backdrop-filter: blur(20px);
+  padding: 0.8rem 3rem;
+  box-shadow: 0 4px 30px rgba(0,0,0,0.15);
+}
+
+.nav-logo img {
+  height: 55px;
+  transition: height 0.5s ease;
+  filter: brightness(0) invert(1);
+}
+nav.scrolled .nav-logo img { height: 40px; }
+
+.nav-links {
+  display: flex;
+  gap: 2.5rem;
+  list-style: none;
+  align-items: center;
+}
+
+.nav-links a {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 400;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.85);
+  text-decoration: none;
+  transition: color 0.3s;
+  position: relative;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px; left: 0;
+  width: 0; height: 1px;
+  background: var(--pink-light);
+  transition: width 0.3s ease;
+}
+
+.nav-links a:hover { color: var(--pink-light); }
+.nav-links a:hover::after { width: 100%; }
+
+.nav-cta {
+  background: var(--pink) !important;
+  color: white !important;
+  padding: 0.6rem 1.5rem;
+  border-radius: 100px;
+  font-weight: 500 !important;
+  letter-spacing: 0.05em !important;
+  transition: all 0.3s !important;
+}
+
+.nav-cta:hover {
+  background: var(--pink-soft) !important;
+  transform: translateY(-1px);
+}
+.nav-cta::after { display: none !important; }
+
+/* Mobile menu */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  z-index: 1001;
+  background: none;
+  border: none;
+  padding: 5px;
+}
+
+.hamburger span {
+  width: 28px; height: 2px;
+  background: white;
+  transition: all 0.3s;
+  display: block;
+}
+
+.hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+.hamburger.active span:nth-child(2) { opacity: 0; }
+.hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+/* ═══════ HERO ═══════ */
+.hero {
+  position: relative;
+  height: 100vh;
+  min-height: 700px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero video {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+}
+
+.hero-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(15, 35, 24, 0.4) 0%,
+    rgba(15, 35, 24, 0.2) 40%,
+    rgba(15, 35, 24, 0.5) 80%,
+    rgba(15, 35, 24, 0.8) 100%
+  );
+  z-index: 2;
+}
+
+.hero-content {
+  position: relative; z-index: 3;
+  text-align: center; color: white;
+  padding: 0 2rem;
+}
+
+.hero-content img {
+  width: 280px; max-width: 60vw;
+  margin-bottom: 1.5rem;
+  filter: brightness(0) invert(1);
+  animation: fadeUp 1.2s 0.3s both;
+}
+
+.hero-tagline {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+  font-weight: 400; font-style: italic;
+  letter-spacing: 0.15em;
+  color: rgba(255,255,255,0.9);
+  margin-bottom: 0.5rem;
+  animation: fadeUp 1.2s 0.6s both;
+}
+
+.hero-subtitle {
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.8rem; font-weight: 400;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--pink-light);
+  margin-bottom: 2.5rem;
+  animation: fadeUp 1.2s 0.9s both;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hero-scroll {
+  display: flex; flex-direction: column;
+  align-items: center; gap: 0.5rem;
+  color: rgba(255,255,255,0.6);
+  text-decoration: none;
+  font-size: 0.7rem; letter-spacing: 0.2em;
+  text-transform: uppercase;
+  animation: fadeUp 1.2s 1.2s both;
+  transition: color 0.3s;
+}
+.hero-scroll:hover { color: var(--pink-light); }
+
+.hero-scroll-line {
+  width: 1px; height: 50px;
+  background: linear-gradient(to bottom, rgba(255,255,255,0.5), transparent);
+  animation: scrollPulse 2s ease-in-out infinite;
+}
+
+@keyframes scrollPulse {
+  0%, 100% { opacity: 0.3; transform: scaleY(0.6); }
+  50% { opacity: 1; transform: scaleY(1); }
+}
+
+/* ═══════ VIDEO SECTIONS ═══════ */
+.video-break {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.video-break--tall { height: 70vh; min-height: 450px; }
+.video-break--medium { height: 50vh; min-height: 350px; }
+.video-break--short { height: 40vh; min-height: 300px; }
+
+.video-break video {
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.video-break-overlay {
+  position: absolute; inset: 0;
+  z-index: 2;
+  display: flex; align-items: center; justify-content: center;
+  text-align: center;
+  pointer-events: none;
+}
+
+.video-break-overlay--top {
+  background: linear-gradient(
+    to bottom,
+    rgba(15, 35, 24, 0.6) 0%,
+    rgba(15, 35, 24, 0.15) 40%,
+    rgba(15, 35, 24, 0.15) 60%,
+    rgba(15, 35, 24, 0.6) 100%
+  );
+}
+
+.video-break-overlay--subtle {
+  background: linear-gradient(
+    to bottom,
+    rgba(15, 35, 24, 0.3) 0%,
+    rgba(15, 35, 24, 0.05) 30%,
+    rgba(15, 35, 24, 0.05) 70%,
+    rgba(15, 35, 24, 0.3) 100%
+  );
+}
+
+.video-break-overlay--warm {
+  background: linear-gradient(
+    to bottom,
+    rgba(15, 35, 24, 0.5) 0%,
+    rgba(100, 40, 30, 0.15) 40%,
+    rgba(100, 40, 30, 0.15) 60%,
+    rgba(15, 35, 24, 0.5) 100%
+  );
+}
+
+.video-break-text {
+  color: white;
+  padding: 0 2rem;
+}
+
+.video-break-text h2 {
+  font-size: clamp(2rem, 4.5vw, 3.4rem);
+  color: white;
+  margin-bottom: 0.5rem;
+  text-shadow: 0 2px 30px rgba(0,0,0,0.4);
+}
+
+.video-break-text p {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1rem, 2vw, 1.3rem);
+  font-style: italic;
+  color: rgba(255,255,255,0.8);
+  text-shadow: 0 1px 20px rgba(0,0,0,0.3);
+}
+
+/* ═══════ ABOUT ═══════ */
+.about {
+  padding: 8rem 3rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6rem;
+  align-items: center;
+}
+
+.about-text h2 {
+  font-size: clamp(2.2rem, 4vw, 3.2rem);
+  line-height: 1.15;
+  margin-bottom: 2rem;
+  color: var(--forest);
+}
+
+.about-text h2 em {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  color: var(--pink);
+}
+
+.about-text p {
+  font-size: 1.05rem;
+  line-height: 1.85;
+  color: var(--text-body);
+  margin-bottom: 1.5rem;
+}
+
+.about-values {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+}
+
+.about-value {
+  text-align: center;
+  padding: 1.5rem 1rem;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 2px 20px rgba(0,0,0,0.04);
+  border: 1px solid var(--pink-blush);
+  transition: all 0.3s;
+}
+
+.about-value:hover {
+  border-color: var(--pink-pale);
+  box-shadow: 0 4px 25px rgba(196, 96, 106, 0.08);
+}
+
+.about-value-icon { font-size: 1.8rem; margin-bottom: 0.5rem; }
+
+.about-value h4 {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 500; font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--forest);
+}
+
+.about-images { position: relative; height: 550px; }
+
+.about-img-1 {
+  position: absolute; top: 0; right: 0;
+  width: 75%; height: 65%;
+  object-fit: cover; border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+}
+
+.about-img-2 {
+  position: absolute; bottom: 0; left: 0;
+  width: 55%; height: 50%;
+  object-fit: cover; border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+  border: 6px solid var(--cream);
+}
+
+.about-badge {
+  position: absolute; bottom: 30%; right: 5%;
+  width: 120px; height: 120px;
+  background: var(--pink);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  text-align: center; color: white;
+  padding: 1rem;
+  box-shadow: 0 10px 40px rgba(196, 96, 106, 0.35);
+  animation: floatBadge 4s ease-in-out infinite;
+}
+
+.about-badge span {
+  font-family: 'DM Serif Display', serif;
+  font-size: 0.85rem; line-height: 1.3;
+}
+
+@keyframes floatBadge {
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  50% { transform: translateY(-10px) rotate(3deg); }
+}
+
+/* ═══════ SECTION DIVIDERS ═══════ */
+.section-divider {
+  text-align: center;
+  padding: 6rem 2rem 3rem;
+}
+
+.section-divider h2 {
+  font-size: clamp(2.4rem, 5vw, 3.6rem);
+  color: var(--forest);
+}
+
+.section-divider p {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.3rem; font-style: italic;
+  color: var(--text-light);
+  margin-top: 0.8rem;
+}
+
+/* ═══════ FRESH PRODUCE ═══════ */
+.produce {
+  padding: 2rem 3rem 6rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.produce-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.2rem;
+}
+
+.produce-card {
+  background: white;
+  border-radius: 20px;
+  text-align: center;
+  position: relative; overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow: 0 2px 15px rgba(0,0,0,0.04);
+  cursor: default;
+}
+
+.produce-card::before {
+  content: '';
+  position: absolute; inset: 0;
+  border-radius: 20px;
+  border: 1px solid transparent;
+  transition: border-color 0.4s;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.produce-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 40px rgba(196, 96, 106, 0.1);
+}
+.produce-card:hover::before { border-color: var(--pink-pale); }
+
+.produce-img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.produce-card:hover .produce-img { transform: scale(1.06); }
+
+.produce-info {
+  padding: 1.2rem 1rem 1.5rem;
+}
+
+.produce-card h4 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.1rem; margin-bottom: 0.2rem;
+  color: var(--text-dark);
+}
+
+.produce-unit { font-size: 0.75rem; color: var(--text-light); margin-bottom: 0.5rem; }
+
+.produce-price {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.3rem; color: var(--pink);
+  font-weight: 400;
+}
+
+/* ═══════ ICE CREAM ═══════ */
+.icecream {
+  background: linear-gradient(170deg, #1a0e1e 0%, var(--forest-deep) 40%, #1a0e1e 100%);
+  padding: 7rem 3rem;
+  position: relative; overflow: hidden;
+}
+
+.icecream::before {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse at 20% 50%, rgba(196, 96, 106, 0.1) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 30%, rgba(196, 96, 106, 0.06) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 90%, rgba(200, 150, 62, 0.05) 0%, transparent 40%);
+}
+
+.icecream-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  position: relative; z-index: 1;
+}
+
+.icecream .section-label {
+  color: var(--pink-light); justify-content: center;
+}
+.icecream .section-label::before { background: var(--pink-light); }
+
+.icecream-heading { text-align: center; margin-bottom: 1rem; }
+
+.icecream-heading h2 {
+  font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+  color: white; margin-bottom: 0.8rem;
+}
+
+.icecream-heading p {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.15rem; font-style: italic;
+  color: rgba(255,255,255,0.5);
+}
+
+.icecream-badges {
+  display: flex; justify-content: center;
+  gap: 1rem; margin: 2rem 0 3.5rem;
+  flex-wrap: wrap;
+}
+
+.icecream-badge {
+  background: rgba(196, 96, 106, 0.12);
+  border: 1px solid rgba(196, 96, 106, 0.25);
+  border-radius: 100px;
+  padding: 0.5rem 1.2rem;
+  font-size: 0.72rem; letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--pink-light);
+  font-weight: 400;
+}
+
+.icecream-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+}
+
+.icecream-card {
+  text-align: center;
+  position: relative; cursor: default;
+}
+
+.icecream-img-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  border-radius: 24px;
+  overflow: hidden;
+  margin-bottom: 1.5rem;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+}
+
+.icecream-card:hover .icecream-img-wrap { transform: translateY(-8px); }
+
+.icecream-img-wrap img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.icecream-card:hover .icecream-img-wrap img { transform: scale(1.06); }
+
+.icecream-img-wrap::after {
+  content: '';
+  position: absolute; inset: 0;
+  border-radius: 24px;
+  background: linear-gradient(to top, rgba(0,0,0,0.35) 0%, transparent 50%);
+}
+
+.icecream-card h4 {
+  font-size: 1.15rem; color: white;
+  margin-bottom: 0.3rem;
+}
+
+.icecream-card p {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic; font-size: 0.95rem;
+  color: var(--pink-light);
+}
+
+/* ═══════ SPECIALTY ═══════ */
+.specialty {
+  padding: 7rem 3rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.specialty-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.5rem;
+  margin-top: 3rem;
+}
+
+.specialty-card {
+  position: relative; border-radius: 24px;
+  overflow: hidden; height: 420px;
+  cursor: default;
+}
+
+.specialty-card img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.specialty-card:hover img { transform: scale(1.05); }
+
+.specialty-card-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(15, 35, 24, 0.9) 0%, rgba(15, 35, 24, 0.3) 50%, transparent 100%);
+  display: flex; flex-direction: column;
+  justify-content: flex-end;
+  padding: 2.5rem;
+}
+
+.specialty-card-overlay h3 {
+  font-size: 1.6rem; color: white;
+  margin-bottom: 0.5rem;
+}
+
+.specialty-card-overlay p {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic; font-size: 1.05rem;
+  color: rgba(255,255,255,0.7);
+  line-height: 1.6;
+}
+
+/* ═══════ FARM TOURS ═══════ */
+.tours {
+  background: var(--cream-pink);
+  padding: 7rem 3rem;
+  position: relative; overflow: hidden;
+}
+
+.tours::before {
+  content: '';
+  position: absolute; top: -100px; left: -100px;
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(196, 96, 106, 0.06) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+.tours::after {
+  content: '';
+  position: absolute; bottom: -150px; right: -150px;
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(196, 96, 106, 0.04) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+.tours-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: center;
+  position: relative; z-index: 1;
+}
+
+.tours-text h2 {
+  font-size: clamp(2rem, 3.5vw, 2.8rem);
+  color: var(--forest);
+  margin-bottom: 1rem; line-height: 1.15;
+}
+
+.tours-text > p {
+  font-size: 1.05rem; line-height: 1.8;
+  color: var(--text-body);
+  margin-bottom: 2.5rem;
+}
+
+.tours-detail {
+  display: flex; align-items: center;
+  gap: 0.8rem; margin-bottom: 1rem;
+  font-size: 0.9rem; color: var(--text-body);
+}
+
+.tours-detail-icon {
+  width: 36px; height: 36px;
+  background: var(--pink);
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem; flex-shrink: 0;
+}
+
+.tours-timeline { margin-top: 2.5rem; }
+
+.timeline-item {
+  display: flex; gap: 1.2rem;
+  margin-bottom: 1.5rem;
+  position: relative;
+}
+
+.timeline-item:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  left: 14px; top: 32px; bottom: -10px;
+  width: 1px;
+  background: linear-gradient(to bottom, var(--pink-pale), transparent);
+}
+
+.timeline-dot {
+  width: 30px; height: 30px;
+  background: white;
+  border: 2px solid var(--pink-soft);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.8rem; flex-shrink: 0;
+  position: relative; z-index: 1;
+}
+
+.timeline-content h4 {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 500; font-size: 0.95rem;
+  color: var(--text-dark);
+  margin-bottom: 0.15rem;
+}
+.timeline-content p { font-size: 0.85rem; color: var(--text-light); }
+
+.tours-cta { margin-top: 2.5rem; }
+
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  background: var(--pink);
+  color: white;
+  padding: 1rem 2.2rem; border-radius: 100px;
+  text-decoration: none;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 500; font-size: 0.9rem;
+  letter-spacing: 0.05em;
+  transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  border: none; cursor: pointer;
+}
+
+.btn-primary:hover {
+  background: var(--pink-deep);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(196, 96, 106, 0.35);
+}
+
+.btn-primary svg { transition: transform 0.3s; }
+.btn-primary:hover svg { transform: translateX(4px); }
+
+.tours-image { position: relative; }
+
+.tours-image img {
+  width: 100%; height: 500px;
+  object-fit: cover; border-radius: 24px;
+  box-shadow: 0 25px 60px rgba(0,0,0,0.1);
+}
+
+.tours-image-badge {
+  position: absolute; top: -20px; right: -20px;
+  background: var(--pink);
+  color: white;
+  width: 100px; height: 100px;
+  border-radius: 50%;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center;
+  box-shadow: 0 8px 30px rgba(196, 96, 106, 0.35);
+}
+
+.tours-image-badge span:first-child {
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.6rem; letter-spacing: 0.1em;
+  text-transform: uppercase; font-weight: 500;
+}
+
+.tours-image-badge span:last-child {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1rem;
+}
+
+/* ═══════ GALLERY ═══════ */
+.gallery {
+  padding: 7rem 3rem 5rem;
+  max-width: 1300px;
+  margin: 0 auto;
+}
+
+.gallery-heading { text-align: center; margin-bottom: 3.5rem; }
+
+.gallery-heading h2 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  color: var(--forest);
+}
+
+.gallery-mosaic { columns: 3; column-gap: 1.2rem; }
+
+.gallery-item {
+  break-inside: avoid;
+  margin-bottom: 1.2rem;
+  border-radius: 16px;
+  overflow: hidden;
+  position: relative; cursor: default;
+}
+
+.gallery-item img {
+  width: 100%; display: block;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.gallery-item:hover img { transform: scale(1.04); }
+
+.gallery-item::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(to bottom, transparent 60%, rgba(196, 96, 106, 0.12));
+  opacity: 0; transition: opacity 0.4s;
+}
+.gallery-item:hover::after { opacity: 1; }
+
+/* ═══════ FIND US / MAP ═══════ */
+.find-us {
+  background: var(--cream-warm);
+  padding: 5rem 3rem;
+}
+
+.find-us-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+.find-us-text h2 {
+  font-size: clamp(2rem, 3.5vw, 2.6rem);
+  color: var(--forest);
+  margin-bottom: 1rem;
+}
+
+.find-us-text p {
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: var(--text-body);
+  margin-bottom: 1.5rem;
+}
+
+.find-us-detail {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.8rem;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+  color: var(--text-body);
+}
+
+.find-us-detail-icon {
+  width: 32px; height: 32px;
+  background: var(--pink);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.9rem; flex-shrink: 0;
+}
+
+.find-us-map {
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 15px 50px rgba(0,0,0,0.08);
+  border: 4px solid white;
+}
+
+.find-us-map iframe {
+  width: 100%; height: 380px;
+  border: none;
+}
+
+/* ═══════ CONTACT ═══════ */
+.contact {
+  background: var(--forest-deep);
+  padding: 7rem 3rem;
+  position: relative; overflow: hidden;
+}
+
+.contact::before {
+  content: '';
+  position: absolute; bottom: -200px; right: -200px;
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(196, 96, 106, 0.06) 0%, transparent 60%);
+  border-radius: 50%;
+}
+
+.contact-inner {
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: center;
+  position: relative; z-index: 1;
+}
+
+.contact .section-label {
+  justify-content: center;
+  color: var(--pink-light);
+}
+.contact .section-label::before { background: var(--pink-light); }
+
+.contact h2 {
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  color: white; margin-bottom: 1rem;
+}
+
+.contact-subtitle {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic; font-size: 1.15rem;
+  color: rgba(255,255,255,0.5);
+  margin-bottom: 3rem;
+}
+
+.contact-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.2rem;
+  max-width: 600px;
+  margin: 0 auto 3rem;
+}
+
+.contact-form input,
+.contact-form textarea {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 14px;
+  padding: 1rem 1.3rem;
+  color: white;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.9rem; font-weight: 300;
+  transition: all 0.3s; outline: none;
+}
+
+.contact-form input::placeholder,
+.contact-form textarea::placeholder { color: rgba(255,255,255,0.3); }
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  border-color: var(--pink);
+  background: rgba(255,255,255,0.08);
+}
+
+.contact-form textarea {
+  grid-column: 1 / -1;
+  min-height: 140px; resize: vertical;
+}
+
+.contact-form .btn-submit {
+  grid-column: 1 / -1;
+  justify-self: center;
+}
+
+.btn-submit {
+  background: var(--pink);
+  color: white;
+  padding: 1rem 3rem; border-radius: 100px;
+  border: none;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 500; font-size: 0.9rem;
+  letter-spacing: 0.08em;
+  cursor: pointer; transition: all 0.4s;
+}
+
+.btn-submit:hover {
+  background: var(--pink-deep);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(196, 96, 106, 0.35);
+}
+
+.contact-social {
+  display: flex; justify-content: center;
+  gap: 1.5rem;
+}
+
+.contact-social a {
+  display: flex; align-items: center; gap: 0.5rem;
+  color: rgba(255,255,255,0.5);
+  text-decoration: none; font-size: 0.85rem;
+  transition: color 0.3s;
+}
+.contact-social a:hover { color: var(--pink-light); }
+.contact-social svg { width: 20px; height: 20px; }
+
+/* ═══════ FOOTER ═══════ */
+footer {
+  background: var(--forest-deep);
+  border-top: 1px solid rgba(255,255,255,0.06);
+  padding: 2rem 3rem;
+  text-align: center;
+}
+
+footer p {
+  font-size: 0.78rem;
+  color: rgba(255,255,255,0.3);
+  letter-spacing: 0.05em;
+}
+footer a { color: var(--pink-soft); text-decoration: none; }
+
+/* ═══════ PINK DECORATIVE ACCENTS ═══════ */
+.pink-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 2rem 0;
+}
+
+.pink-divider-line {
+  width: 60px; height: 1px;
+  background: var(--pink-pale);
+}
+
+.pink-divider-dot {
+  width: 8px; height: 8px;
+  background: var(--pink);
+  border-radius: 50%;
+}
+
+/* ═══════ RESPONSIVE ═══════ */
+@media (max-width: 1024px) {
+  .produce-grid { grid-template-columns: repeat(3, 1fr); }
+  .icecream-grid { grid-template-columns: repeat(2, 1fr); gap: 2rem; }
+  .about { grid-template-columns: 1fr; gap: 3rem; padding: 5rem 2rem; }
+  .about-images { height: 400px; }
+  .tours-inner { grid-template-columns: 1fr; gap: 3rem; }
+  .tours-image { order: -1; }
+  .specialty-card { height: 350px; }
+  .find-us-inner { grid-template-columns: 1fr; }
+  .find-us-map iframe { height: 320px; }
+}
+
+@media (max-width: 768px) {
+  nav { padding: 1rem 1.5rem; }
+  nav.scrolled { padding: 0.6rem 1.5rem; }
+  .nav-links { display: none; }
+  .nav-links.active {
+    display: flex; flex-direction: column;
+    position: fixed; inset: 0;
+    background: rgba(15, 35, 24, 0.98);
+    justify-content: center; align-items: center;
+    gap: 2rem; z-index: 1000;
+  }
+  .nav-links.active a { font-size: 1.1rem; }
+  .hamburger { display: flex; }
+  .hero-content img { width: 200px; }
+  .produce-grid { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+  .icecream-grid { grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+  .specialty-grid { grid-template-columns: 1fr; }
+  .specialty-card { height: 300px; }
+  .gallery-mosaic { columns: 2; }
+  .about-images { height: 350px; }
+  .about-values { gap: 1rem; }
+  .contact-form { grid-template-columns: 1fr; }
+  .video-break--tall { height: 50vh; min-height: 300px; }
+  .video-break--medium { height: 40vh; min-height: 260px; }
+  .video-break--short { height: 35vh; min-height: 230px; }
+  .section-divider, .about, .produce, .icecream, .specialty, .tours, .gallery, .contact, .find-us {
+    padding-left: 1.5rem; padding-right: 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .produce-grid { grid-template-columns: 1fr 1fr; }
+  .icecream-grid { grid-template-columns: 1fr 1fr; }
+  .about-values { grid-template-columns: 1fr 1fr; }
+  .gallery-mosaic { columns: 2; column-gap: 0.8rem; }
+  .gallery-item { margin-bottom: 0.8rem; }
+}
+
+/* ═══════ SCROLLBAR ═══════ */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--cream); }
+::-webkit-scrollbar-thumb { background: var(--pink-soft); border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: var(--pink); }
+</style>
+</head>
+<body>
+
+<!-- ═══════ NAVIGATION ═══════ -->
+<nav>
+  <a href="#" class="nav-logo">
+    <img src="https://pinkysfarm.com/wp-content/uploads/2024/08/Pinkys-Farm-Logo-2-e1736350502903.png" alt="Pinky's Farm">
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#products">Products</a></li>
+    <li><a href="#tours">Farm Tours</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#products" class="nav-cta">Shop Now</a></li>
+  </ul>
+  <button class="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ═══════ HERO ═══════ -->
+<section class="hero" id="hero">
+  <video autoplay muted loop playsinline preload="auto" src="videos/flyover1.mp4"></video>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <img src="https://pinkysfarm.com/wp-content/uploads/2024/08/Pinkys-Farm-Logo-2-e1736350502903.png" alt="Pinky's Farm">
+    <div class="hero-tagline">Organically Grown Produce</div>
+    <div class="hero-subtitle">Pai, Northern Thailand &bull; 100% Chemical Free</div>
+    <a href="#about" class="hero-scroll">
+      <span>Discover</span>
+      <div class="hero-scroll-line"></div>
+    </a>
+  </div>
+</section>
+
+<!-- ═══════ ABOUT ═══════ -->
+<section class="about" id="about">
+  <div class="about-text reveal-left">
+    <div class="section-label">Our Story</div>
+    <h2>We Grow with <em>Nature</em>,<br>Not Against It</h2>
+    <p>Nestled across 20+ rai of lush land in Pai, Northern Thailand, Pinky's Farm is a sanctuary of 100% organic agriculture. We believe there is no place for chemicals, insecticides, or non-organic fertilizers in our soil or on your plate.</p>
+    <p>Through holistic farming practices that promote biodiversity, enrich the soil, and protect the natural environment, we grow food that nourishes our community while preserving the integrity of the land for generations to come.</p>
+    <div class="about-values stagger">
+      <div class="about-value" style="--i:0">
+        <div class="about-value-icon">&#127793;</div>
+        <h4>100% Organic</h4>
+      </div>
+      <div class="about-value" style="--i:1">
+        <div class="about-value-icon">&#128167;</div>
+        <h4>No Chemicals</h4>
+      </div>
+      <div class="about-value" style="--i:2">
+        <div class="about-value-icon">&#127807;</div>
+        <h4>Biodiversity</h4>
+      </div>
+      <div class="about-value" style="--i:3">
+        <div class="about-value-icon">&#129293;</div>
+        <h4>Community</h4>
+      </div>
+    </div>
+  </div>
+  <div class="about-images reveal-right">
+    <img class="about-img-1" src="https://pinkysfarm.com/wp-content/uploads/2024/08/27.jpg" alt="Pinky's Farm organic crops" loading="lazy">
+    <img class="about-img-2" src="https://pinkysfarm.com/wp-content/uploads/2024/08/7.jpg" alt="Farm life at Pinky's" loading="lazy">
+    <div class="about-badge">
+      <span>20+ Rai<br>Organic<br>Farm</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ PRODUCTS SECTION ═══════ -->
+<div class="section-divider reveal" id="products">
+  <div class="section-label" style="justify-content:center">From Our Farm</div>
+  <h2>What We Grow</h2>
+  <p>Harvested with care, delivered with love</p>
+</div>
+
+<!-- Fresh Produce -->
+<section class="produce">
+  <div class="produce-grid stagger">
+    <div class="produce-card reveal" style="--i:0">
+      <img class="produce-img" src="https://pinkysfarm.com/wp-content/uploads/2024/09/carr2.jpg" alt="Fresh organic carrots" loading="lazy">
+      <div class="produce-info">
+        <h4>Carrots</h4>
+        <div class="produce-unit">per dozen</div>
+        <div class="produce-price">&#3647;60</div>
+      </div>
+    </div>
+    <div class="produce-card reveal" style="--i:1">
+      <img class="produce-img" src="https://pinkysfarm.com/wp-content/uploads/2024/09/tom2.jpg" alt="Organic tomatoes" loading="lazy">
+      <div class="produce-info">
+        <h4>Tomatoes</h4>
+        <div class="produce-unit">per kilogram</div>
+        <div class="produce-price">&#3647;70</div>
+      </div>
+    </div>
+    <div class="produce-card reveal" style="--i:2">
+      <img class="produce-img" src="https://pinkysfarm.com/wp-content/uploads/2024/09/Screenshot-2025-02-02-at-12.58.18-PM.png" alt="Fresh pineapple" loading="lazy">
+      <div class="produce-info">
+        <h4>Pineapple</h4>
+        <div class="produce-unit">per kilogram</div>
+        <div class="produce-price">&#3647;160</div>
+      </div>
+    </div>
+    <div class="produce-card reveal" style="--i:3">
+      <img class="produce-img" src="https://pinkysfarm.com/wp-content/uploads/2024/09/Screenshot-2025-02-02-at-12.58.33-PM.png" alt="Fresh coconuts" loading="lazy">
+      <div class="produce-info">
+        <h4>Coconuts</h4>
+        <div class="produce-unit">per kilogram</div>
+        <div class="produce-price">&#3647;120</div>
+      </div>
+    </div>
+    <div class="produce-card reveal" style="--i:4">
+      <img class="produce-img" src="https://pinkysfarm.com/wp-content/uploads/2024/09/Screenshot-2025-02-02-at-12.59.49-PM.png" alt="Organic mulberries" loading="lazy">
+      <div class="produce-info">
+        <h4>Mulberries</h4>
+        <div class="produce-unit">per kilogram</div>
+        <div class="produce-price">&#3647;120</div>
+      </div>
+    </div>
+    <div class="produce-card reveal" style="--i:5">
+      <img class="produce-img" src="https://pinkysfarm.com/wp-content/uploads/2024/08/ban2.jpg" alt="Fresh bananas" loading="lazy">
+      <div class="produce-info">
+        <h4>Bananas</h4>
+        <div class="produce-unit">per kilogram</div>
+        <div class="produce-price">&#3647;100</div>
+      </div>
+    </div>
+    <div class="produce-card reveal" style="--i:6">
+      <img class="produce-img" src="https://pinkysfarm.com/wp-content/uploads/2024/08/lim2.jpg" alt="Organic lemons" loading="lazy">
+      <div class="produce-info">
+        <h4>Lemons</h4>
+        <div class="produce-unit">per kilogram</div>
+        <div class="produce-price">&#3647;80</div>
+      </div>
+    </div>
+    <div class="produce-card reveal" style="--i:7">
+      <img class="produce-img" src="https://pinkysfarm.com/wp-content/uploads/2024/08/pom2.jpg" alt="Fresh pomelo" loading="lazy">
+      <div class="produce-info">
+        <h4>Pomelo</h4>
+        <div class="produce-unit">per kilogram</div>
+        <div class="produce-price">&#3647;110</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ DRONE VIDEO: GARDEN BEDS ═══════ -->
+<div class="video-break video-break--medium">
+  <video autoplay muted loop playsinline preload="auto" src="videos/beds.mp4"></video>
+  <div class="video-break-overlay video-break-overlay--subtle">
+    <div class="video-break-text">
+      <h2>Straight from the Garden</h2>
+      <p>Where every row is planted with purpose</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ ICE CREAM ═══════ -->
+<section class="icecream" id="icecream">
+  <div class="icecream-inner">
+    <div class="icecream-heading reveal">
+      <div class="section-label">Artisan Collection</div>
+      <h2>Handcrafted Ice Cream</h2>
+      <p>Made from our own organic fruits, churned with love</p>
+    </div>
+    <div class="icecream-badges reveal">
+      <span class="icecream-badge">No Artificial Flavors</span>
+      <span class="icecream-badge">100% Vegan</span>
+      <span class="icecream-badge">Gluten Free</span>
+      <span class="icecream-badge">GMO Free</span>
+    </div>
+    <div class="icecream-grid stagger">
+      <div class="icecream-card reveal" style="--i:0">
+        <div class="icecream-img-wrap">
+          <img src="https://pinkysfarm.com/wp-content/uploads/2025/10/Icecream-1.jpg" alt="Banana Walnut Caramel Ice Cream" loading="lazy">
+        </div>
+        <h4>Banana Walnut Caramel</h4>
+        <p>Rich &amp; indulgent</p>
+      </div>
+      <div class="icecream-card reveal" style="--i:1">
+        <div class="icecream-img-wrap">
+          <img src="https://pinkysfarm.com/wp-content/uploads/2025/10/Icecream-3.jpg" alt="Blueberry Ice Cream" loading="lazy">
+        </div>
+        <h4>Blueberry</h4>
+        <p>Bright &amp; refreshing</p>
+      </div>
+      <div class="icecream-card reveal" style="--i:2">
+        <div class="icecream-img-wrap">
+          <img src="https://pinkysfarm.com/wp-content/uploads/2025/10/Icecream-2.jpg" alt="Coconut Ice Cream" loading="lazy">
+        </div>
+        <h4>Coconut</h4>
+        <p>Tropical &amp; creamy</p>
+      </div>
+      <div class="icecream-card reveal" style="--i:3">
+        <div class="icecream-img-wrap">
+          <img src="https://pinkysfarm.com/wp-content/uploads/2025/10/Icecream.jpg" alt="Strawberry Ice Cream" loading="lazy">
+        </div>
+        <h4>Strawberry</h4>
+        <p>Sweet &amp; classic</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ SPECIALTY PRODUCTS ═══════ -->
+<section class="specialty">
+  <div class="section-divider reveal" style="padding:0 0 1rem">
+    <div class="section-label" style="justify-content:center">From Our Kitchen</div>
+    <h2>Specialty Products</h2>
+    <p>Handmade with organic ingredients from our farm</p>
+  </div>
+  <div class="specialty-grid">
+    <div class="specialty-card reveal-left">
+      <img src="https://pinkysfarm.com/wp-content/uploads/2025/10/Pinkys-Cacao-Banner.jpg" alt="Pinky's Cacao Supreme" loading="lazy">
+      <div class="specialty-card-overlay">
+        <h3>Cacao Supreme</h3>
+        <p>Immune-boosting health elixir blended with premium mycelium powders for vitality and wellness.</p>
+      </div>
+    </div>
+    <div class="specialty-card reveal-right">
+      <img src="https://pinkysfarm.com/wp-content/uploads/2025/10/Honey-XXX.jpg" alt="Pinky's Raw Honey" loading="lazy">
+      <div class="specialty-card-overlay">
+        <h3>Raw Unpasteurized Honey</h3>
+        <p>Straight from the hive to the bottle. Pure, unprocessed golden goodness from our own bees.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ DRONE VIDEO: COCONUT TREES ═══════ -->
+<div class="video-break video-break--medium">
+  <video autoplay muted loop playsinline preload="auto" src="videos/trees.mp4"></video>
+  <div class="video-break-overlay video-break-overlay--subtle">
+    <div class="video-break-text">
+      <h2>Rooted in Nature</h2>
+      <p>Our coconut groves swaying in the Pai breeze</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ FARM TOURS ═══════ -->
+<section class="tours" id="tours">
+  <div class="tours-inner">
+    <div class="tours-text reveal-left">
+      <div class="section-label">Visit Us</div>
+      <h2>Experience Sustainable Farming</h2>
+      <p>Join us for an immersive walking tour through our organic farm. Learn about sustainable agriculture, meet our animals, taste fresh-picked produce, and discover why organic matters.</p>
+
+      <div class="tours-detail">
+        <div class="tours-detail-icon">&#128197;</div>
+        <span><strong>Every Saturday</strong> &mdash; 10:00 AM to 12:00 PM</span>
+      </div>
+      <div class="tours-detail">
+        <div class="tours-detail-icon">&#9202;</div>
+        <span><strong>2.5 &ndash; 3 hours</strong> of guided exploration</span>
+      </div>
+
+      <div class="tours-timeline">
+        <div class="timeline-item">
+          <div class="timeline-dot">&#9749;</div>
+          <div class="timeline-content">
+            <h4>Welcome &amp; Herbal Tea</h4>
+            <p>Arrive to freshly brewed herbal tea and farm snacks</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot">&#127793;</div>
+          <div class="timeline-content">
+            <h4>Plant Nursery Tour</h4>
+            <p>Seedling propagation with hands-on planting</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot">&#128038;</div>
+          <div class="timeline-content">
+            <h4>Duck Farm &amp; Incubation</h4>
+            <p>Meet our ducks and see the egg incubation process</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot">&#127860;</div>
+          <div class="timeline-content">
+            <h4>Farm-to-Table Tasting</h4>
+            <p>Fresh produce and eggs straight from the farm</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="tours-cta">
+        <a href="#contact" class="btn-primary">
+          Book Your Tour
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="tours-image reveal-right">
+      <img src="https://pinkysfarm.com/wp-content/uploads/2024/08/2.jpg" alt="Farm tour at Pinky's Farm" loading="lazy">
+      <div class="tours-image-badge">
+        <span>Every</span>
+        <span>Saturday</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ GALLERY ═══════ -->
+<section class="gallery" id="gallery">
+  <div class="gallery-heading reveal">
+    <div class="section-label" style="justify-content:center">Life on the Farm</div>
+    <h2>Farm Snapshots</h2>
+  </div>
+  <div class="gallery-mosaic">
+    <div class="gallery-item reveal"><img src="https://pinkysfarm.com/wp-content/uploads/2024/08/1xx.jpg" alt="Pinky's Farm aerial view" loading="lazy"></div>
+    <div class="gallery-item reveal"><img src="https://pinkysfarm.com/wp-content/uploads/2024/08/1.jpg" alt="Farm life" loading="lazy"></div>
+    <div class="gallery-item reveal"><img src="https://pinkysfarm.com/wp-content/uploads/2024/08/9.jpg" alt="Organic produce" loading="lazy"></div>
+    <div class="gallery-item reveal"><img src="https://pinkysfarm.com/wp-content/uploads/2024/08/8xx.jpg" alt="The farm at golden hour" loading="lazy"></div>
+    <div class="gallery-item reveal"><img src="https://pinkysfarm.com/wp-content/uploads/2024/08/10.jpg" alt="Farm animals" loading="lazy"></div>
+    <div class="gallery-item reveal"><img src="https://pinkysfarm.com/wp-content/uploads/2024/08/2.jpg" alt="Farm landscape" loading="lazy"></div>
+    <div class="gallery-item reveal"><img src="https://pinkysfarm.com/wp-content/uploads/2024/08/2xx-1.jpg" alt="Organic fields of Pai" loading="lazy"></div>
+    <div class="gallery-item reveal"><img src="https://pinkysfarm.com/wp-content/uploads/2024/08/11.jpg" alt="Harvesting" loading="lazy"></div>
+    <div class="gallery-item reveal"><img src="https://pinkysfarm.com/wp-content/uploads/2024/08/12.jpg" alt="Farm view" loading="lazy"></div>
+    <div class="gallery-item reveal"><img src="https://pinkysfarm.com/wp-content/uploads/2024/08/9xx.jpg" alt="Pai countryside panorama" loading="lazy"></div>
+    <div class="gallery-item reveal"><img src="https://pinkysfarm.com/wp-content/uploads/2024/08/22.jpg" alt="Organic farming" loading="lazy"></div>
+    <div class="gallery-item reveal"><img src="https://pinkysfarm.com/wp-content/uploads/2024/08/15.jpg" alt="Farm beauty" loading="lazy"></div>
+  </div>
+</section>
+
+<!-- ═══════ DRONE VIDEO: SUNSET ═══════ -->
+<div class="video-break video-break--tall">
+  <video autoplay muted loop playsinline preload="auto" src="videos/sunset2.mp4"></video>
+  <div class="video-break-overlay video-break-overlay--warm">
+    <div class="video-break-text">
+      <h2>Golden Hour at Pinky's</h2>
+      <p>Where every sunset reminds us why we farm</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ FIND US / MAP ═══════ -->
+<section class="find-us" id="find-us">
+  <div class="find-us-inner">
+    <div class="find-us-text reveal-left">
+      <div class="section-label">Location</div>
+      <h2>Find Us in Pai</h2>
+      <p>We're located in the lush countryside of Pai, nestled among the mountains of Northern Thailand. Come visit and experience organic farming firsthand.</p>
+      <div class="find-us-detail">
+        <div class="find-us-detail-icon">&#128205;</div>
+        <span>Pai, Mae Hong Son Province, Northern Thailand</span>
+      </div>
+      <div class="find-us-detail">
+        <div class="find-us-detail-icon">&#128247;</div>
+        <span><a href="https://www.instagram.com/pinkysfarmpai/" target="_blank" rel="noopener" style="color:var(--pink);text-decoration:none;">@pinkysfarmpai</a> on Instagram</span>
+      </div>
+    </div>
+    <div class="find-us-map reveal-right">
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d30000!2d98.44!3d19.36!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x30d09b3ce9df9c01%3A0x4047b712b4a3dd0!2sPai%2C%20Mae%20Hong%20Son%2C%20Thailand!5e0!3m2!1sen!2sus!4v1700000000000" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ CONTACT ═══════ -->
+<section class="contact" id="contact">
+  <div class="contact-inner">
+    <div class="section-label">Get In Touch</div>
+    <h2>Say Hello</h2>
+    <p class="contact-subtitle">We'd love to hear from you. Drop us a message or visit the farm.</p>
+    <form class="contact-form" onsubmit="event.preventDefault();">
+      <input type="text" placeholder="Your Name" required>
+      <input type="email" placeholder="Your Email" required>
+      <textarea placeholder="Your Message..." required></textarea>
+      <button type="submit" class="btn-submit">Send Message</button>
+    </form>
+    <div class="contact-social">
+      <a href="https://www.instagram.com/pinkysfarmpai/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        @pinkysfarmpai
+      </a>
+      <a href="https://www.facebook.com/profile.php?id=61572802715564" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+        Facebook
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ FOOTER ═══════ -->
+<footer>
+  <p>&copy; 2025 <a href="#">Pinky's Farm</a> &mdash; Pai, Northern Thailand. All Rights Reserved.</p>
+</footer>
+
+<script>
+// ═══════ NAVIGATION SCROLL ═══════
+window.addEventListener('scroll', () => {
+  document.querySelector('nav').classList.toggle('scrolled', window.scrollY > 80);
+}, { passive: true });
+
+// ═══════ MOBILE MENU ═══════
+const hamburger = document.querySelector('.hamburger');
+const navLinks = document.querySelector('.nav-links');
+
+hamburger.addEventListener('click', () => {
+  hamburger.classList.toggle('active');
+  navLinks.classList.toggle('active');
+});
+
+navLinks.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => {
+    hamburger.classList.remove('active');
+    navLinks.classList.remove('active');
+  });
+});
+
+// ═══════ SCROLL REVEAL ═══════
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      if (entry.target.parentElement?.classList.contains('stagger')) {
+        [...entry.target.parentElement.children].forEach((child, i) => {
+          child.style.transitionDelay = `${i * 0.08}s`;
+        });
+      }
+    }
+  });
+}, { threshold: 0.15, rootMargin: '0px 0px -60px 0px' });
+
+document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => revealObserver.observe(el));
+
+// ═══════ SMOOTH ANCHOR SCROLLING ═══════
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function(e) {
+    e.preventDefault();
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) {
+      window.scrollTo({
+        top: target.getBoundingClientRect().top + window.pageYOffset - 80,
+        behavior: 'smooth'
+      });
+    }
+  });
+});
+
+// ═══════ PARALLAX HERO ═══════
+window.addEventListener('scroll', () => {
+  const scrolled = window.pageYOffset;
+  const heroContent = document.querySelector('.hero-content');
+  if (scrolled < window.innerHeight) {
+    heroContent.style.transform = `translateY(${scrolled * 0.3}px)`;
+    heroContent.style.opacity = 1 - (scrolled / (window.innerHeight * 0.8));
+  }
+}, { passive: true });
+
+</script>
+</body>
+</html>
